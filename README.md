@@ -16,11 +16,11 @@ Steps:<br>
 1. Clone this logrip repo<br>
 2. Clone <a href="https://github.com/ramakarl/libmin">libmin</a> as a sibling folder<br>
 <pre>
-\codes
- ├── \logrip
- └── \libmin
+/codes
+ ├── /logrip
+ └── /libmin
 </pre>
-3. Run cmake or cmake-gui on the logrip cmake.<br>
+3. Run the ./build.sh script in /logrip <br>
 
 See <a href="https://github.com/ramakarl/libmin">libmin</a> for more details.
 
