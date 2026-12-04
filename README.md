@@ -40,11 +40,12 @@ On Linux/Ubuntu systems:<br>
 2. BE SURE that you find you own external IP and remove it from the list! This is not yet done automatically.<br>
 3. Run the script:> ./block_ips.sh<br>
 This will look for blocklist.txt as the list of IPs and setup a LOGRIP filter on nftables.<br>
-4. Check the nftables:> sudo nft list ruleset<br>
-You should see a section call 'set blocked_ips' with your blocklist of ips.<br>
-5. Check what is actively blocked: sudo grep LOGRIP /var/log/syslog<br>
+4. The script will report status. Follow up commands:<br>
+Clear old logs: > sudo truncate -s 0 /var/log/syslog<br>
+Examine logs: > sudo grep LOGRIP /var/log/syslog<br>
+Real-time monitor: > sudo tail -f /var/log/syslog<br>
 This will show you what was recently blocked. The default behavior is log and drop.<br>
-6. For any blocked IPs, you can visit abuseipdb.com or ipinfo.com to get more information on a particular IP.<br>
+5. For any blocked IPs, you can visit abuseipdb.com or ipinfo.com to get more information on a particular IP.<br>
 
 ### Generating logs
 Logrip takes a historic server access log as input.<br>
