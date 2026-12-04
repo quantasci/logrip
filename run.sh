@@ -1,2 +1,2 @@
 
-../build/logrip/logrip example_log.txt ruby.conf
+../build/logrip/logrip access.log apache2.conf
