@@ -34,6 +34,18 @@ The config_file must be .conf<br>
 An example log and config file are provided.<br>
 After installation you can quickly test logrip by doing: ./run.sh<br>
 
+### Install the Blocklist
+On Linux/Ubuntu systems:<br>
+1. Inspect the output blocklist.txt for logrip<br>
+2. BE SURE that you find you own external IP and remove it from the list! This is not yet done automatically.<br>
+3. Run the script:> ./block_ips.sh<br>
+This will look for blocklist.txt as the list of IPs and setup a LOGRIP filter on nftables.<br>
+4. Check the nftables:> sudo nft list ruleset<br>
+You should see a section call 'set blocked_ips' with your blocklist of ips.<br>
+5. Check what is actively blocked: sudo grep LOGRIP /var/log/syslog<br>
+This will show you what was recently blocked. The default behavior is log and drop.<br>
+6. For any blocked IPs, you can visit abuseipdb.com or ipinfo.com to get more information on a particular IP.<br>
+
 ### Generating logs
 Logrip takes a historic server access log as input.<br>
 To generate these you would typically use journalctl, or others server tools that output logs.<br>
@@ -58,28 +70,6 @@ A config file (.conf) controls the log parsing and the policy settings for block
 One would typically use, copy or modify an existing .conf file provided in /assets and then customize.<br>
 The full list of config settingscan be found in the manual here:<br>
 Manual: <a href="https://github.com/quantasci/logrip/blob/main/docs/logrip_manual.pdf">Logrip Manual ver 1.0</a>
-
-### Complete Demo
-*NOTE* Jan 2026. Build steps have changed since this demo. It is no longer necessary to compile libmin separately. See How to Build above.
-
-This is the complete example used in the video example at Blackhat 2025:
-```
-git clone https://github.com/quantasci/libmin
-git clone https://github.com/quantasci/logrip
-cd libmin
-./build.sh
-cd ..
-cd logrip
-./build.sh
-cat assets/example_log.txt
-cat assets/ruby.conf
-../build/logrip/logrip example_log.txt ruby.conf
-ls
-xdg-open out_fig1.orig.png
-xdg-open out_fig2_blocked.png
-xdg-open out_fig3_filtered.png
-cat out_ips.csv
-```
 
 ### License
 Copyright (c) Quanta Sciences, 2024-2025<br>
