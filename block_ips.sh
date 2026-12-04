@@ -39,8 +39,9 @@ sudo nft -c -f /etc/logrip.conf
 # Step 8: Ensure the main nftables config loads it
 NFT_CONFIG="/etc/nftables.conf"
 INCLUDE_LINE='include "/etc/logrip.conf"'
+echo "Checking $NFT_CONFIG"
 if ! sudo grep -Fqx "$INCLUDE_LINE" "$NFT_CONFIG"; then
-    echo "Logrip include: Adding /etc/logrip.conf to $NFT_CONFIG"
+    echo "Logrip include: Adding /etc/logrip.conf include"
     echo "$INCLUDE_LINE" | sudo tee -a "$NFT_CONFIG" >/dev/null
 else
     echo "Logrip include: Already exists."
